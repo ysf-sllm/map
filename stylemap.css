@@ -1,0 +1,162 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= VARIABLES ================= */
+:root {
+    --bg-main: #f7f3ee;
+    --bg-card: #ffffff;
+
+    --primary: #2f6f6d;      /* deep teal */
+    --accent: #3a9188;       /* hover teal */
+    --accent-soft: #e6f0ee;  /* sand-teal mix */
+
+    --text-main: #2b2b2b;
+    --text-muted: #6b6b6b;
+
+    --border-soft: rgba(0, 0, 0, 0.08);
+    --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.12);
+
+    font-family: 'Inter', sans-serif;
+}
+
+
+
+/* ================= BODY ================= */
+body {
+    background:
+        radial-gradient(circle at top right, #e9dfd2, transparent 45%),
+        radial-gradient(circle at bottom left, #d7ece9, transparent 50%),
+        var(--bg-main);
+
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* ================= HEADER ================= */
+.top-bar {
+    text-align: center;
+    padding: 32px 20px 12px;
+}
+
+.top-bar h1 {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.top-bar p {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
+/* ================= LAYOUT ================= */
+.layout {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 26px;
+}
+
+/* ================= INFO PANEL ================= */
+.detail_region {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-soft);
+}
+
+.region_name {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.r_info {
+    font-size: 14px;
+    margin-bottom: 14px;
+    color: var(--text-muted);
+}
+
+.r_info strong {
+    color: var(--primary);
+}
+
+.specificite {
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+/* ================= MAP ================= */
+#map {
+    background: var(--bg-card);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-soft);
+    position: relative;
+}
+
+svg {
+    display: block;
+    margin: auto;
+    height: 480px;
+}
+svg {
+    overflow: visible;
+}
+
+/* ================= REGIONS ================= */
+.region {
+    fill: var(--accent-soft);
+    stroke: #2f6f6d;
+    stroke-width: 0.7;
+    cursor: pointer;
+
+    transition:
+        fill 0.3s ease,
+        transform 0.35s ease,
+        filter 0.35s ease;
+}
+
+.region:hover {
+    fill: var(--accent);
+    filter: drop-shadow(0 6px 14px rgba(47, 111, 109, 0.45));
+}
+
+
+
+
+
+/* ================= TOOLTIP ================= */
+#tooltip {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 6px;
+    font-size: 13px;
+    padding: 6px 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    svg {
+        height: 440px;
+    }
+}
+#map {
+    position: relative; 
+    overflow: hidden; 
+}
